@@ -1,70 +1,96 @@
-# Deploying to SLS (Student Learning Space)
+# 部署到 SLS ｜ Deploying to SLS (Student Learning Space)
 
-Step-by-step from finished `index.html` to a live, auto-graded activity in your Module.
+从档案到一个会自动记分的 SLS 课业，一步一步来。
+Step by step, from the file to a live, auto-graded activity in your Module.
 
-> **用哪一个档案：** 这个 repo 有两个版本 —— 请用 **`sls/index.html`**（内嵌 xAPI，会回报分数）。
-> 根目录的 `index.html` 是给 GitHub Pages / 一般网站用的**无 xAPI 版**，上传到 SLS 也能玩，
-> 但**不会记分**。两版的游戏内容与题目完全相同。
+> **用哪一个档案：** 请用 **`sls/index.html`** —— 这一版内嵌 xAPI，学生做完，分数会自动出现在**教师后台的 Gradebook** 里。
+> 根目录的 `game.html` 是给 GitHub Pages／一般网站用的**无 xAPI 版**，上传到 SLS 也能玩，但**不会记分**。两版的游戏内容与题目完全相同。
+>
+> **Which file:** use **`sls/index.html`** — this build has xAPI embedded, so each student's score lands in the **teacher gradebook** automatically.
+> The `game.html` at the root is the **no-xAPI build** for GitHub Pages or any website; it will run inside SLS but will **not report any marks**. The game content is identical in both.
 
-## 1. Rename and check the file
+---
 
-`sls/index.html` 下载下来就已经叫 `index.html` —— 别改名。SLS looks for this exact filename at the root of the zip (not `index`, not `game.html`).
+## 1. 档名不要改 ｜ Keep the filename
 
-## 2. Package it
+`sls/index.html` 下载下来就已经叫 `index.html` —— 别改名。SLS 只认压缩档最外层的这个确切档名（不是 `index`，也不是 `game.html`）。
+
+`sls/index.html` downloads already named `index.html` — leave it. SLS looks for exactly that filename at the root of the zip (not `index`, not `game.html`).
+
+## 2. 压缩 ｜ Package it
 
 ```bash
-# From the folder containing index.html — zip must have NO nested folders
-# （Mac 上也可以：在 Finder 里选中 index.html → 右键 → 压缩）
+# 在放着 index.html 的资料夹里执行；压缩档里不可以有任何子资料夹
+# Run this in the folder containing index.html — the zip must have NO nested folders
+# （Mac 上也可以：Finder 里选中 index.html → 右键 → 压缩）
+# (On a Mac you can also right-click index.html in Finder → Compress)
 zip -j 华文冒险学习游戏_SLS.zip index.html
 
-# Verify — this should show index.html sitting at the ROOT of the zip,
-# with no folder prefix in front of it
+# 确认一下：index.html 应该直接躺在压缩档的最外层，前面不带资料夹名称
+# Verify: index.html should sit at the ROOT of the zip, with no folder prefix
 unzip -l 华文冒险学习游戏_SLS.zip
 ```
 
-If the ZIP has a subfolder (e.g. `game/index.html`) SLS will fail to load it. Use `zip -j` (junk paths) specifically to avoid this.
+压缩档里若多包了一层资料夹（例如 `game/index.html`），SLS 会读不到。`zip -j` 就是为了避免这件事。
 
-## 3. Upload as the correct component type
+If the zip has a subfolder (e.g. `game/index.html`) SLS will fail to load it. `zip -j` (junk paths) exists precisely to avoid that.
 
-This is the step most people get wrong on their first try:
+## 3. 用对元件类型 ｜ Upload as the correct component type
 
-1. In your **Module Editor**, hover over **Question** in the component bar
-2. Select **Free-Response → Interactive Response** *(not Text/Media — that component can't report scores)*
-3. Upload your ZIP file
-4. Set **Maximum Marks** to match your game's max score — 本游戏是 **20**（SLS caps this at **99**）
+**这一步是第一次做最容易错的地方。**
+**This is the step most people get wrong on their first try.**
 
-> Official reference: [SLS Teacher User Guide — Creating HTML5 Content for Interactive Response](https://www.learning.moe.edu.sg/teacher-user-guide/author/html5-content-development/)
+1. 在 **Module Editor** 里，把游标移到元件列的 **Question** 上
+   In your **Module Editor**, hover over **Question** in the component bar
+2. 选 **Free-Response → Interactive Response**（**不要**选 Text/Media —— 那个元件根本不会回报分数）
+   Select **Free-Response → Interactive Response** — **not** Text/Media, which cannot report scores at all
+3. 上传你的 ZIP
+   Upload your ZIP file
+4. **Maximum Marks** 设成游戏的满分 —— 本游戏是 **20**（SLS 上限是 99）
+   Set **Maximum Marks** to the game's full score — **20** for this game (SLS caps it at 99)
 
-## 4. Verify score reporting works
+> 官方说明 ｜ Official reference: [SLS Teacher User Guide — Creating HTML5 Content for Interactive Response](https://www.learning.moe.edu.sg/teacher-user-guide/author/html5-content-development/)
 
-After a student (or you, testing) completes the game:
+## 4. 确认分数真的进了后台 ｜ Verify the scores arrive
 
-1. Go to your Module in SLS
-2. Click **Learning Progress** (gradebook icon)
-3. The student's score should appear under the Interactive Response component
+自己（或一位学生）完整做一次之后：
+After you — or a student — has completed one full run:
 
-If the score is blank/null:
-- Double-check the component type is Interactive Response, not Text/Media
-- Confirm Maximum Marks isn't still at the default (0)
-- Have the student refresh and retry — occasionally needed on first load
+1. 打开 SLS 里的这个 Module ｜ Open your Module in SLS
+2. 点 **Learning Progress**（成绩簿图示）｜ Click **Learning Progress** (the gradebook icon)
+3. 分数应该出现在这个 Interactive Response 元件底下 ｜ The score should appear under the Interactive Response component
 
-## 5. Submit to the Community Gallery (optional)
+分数是空的？依序检查：
+If the score is blank:
 
+- 元件类型是不是 Interactive Response，而不是 Text/Media
+  Check the component really is Interactive Response, not Text/Media
+- Maximum Marks 是不是还停在预设的 0
+  Check Maximum Marks isn't still at the default 0
+- 请学生重新整理再做一次 —— 第一次载入偶尔需要
+  Ask the student to refresh and retry — occasionally needed on the first load
+
+## 5. 上架社群资源库（可选）｜ Submit to the Community Gallery (optional)
+
+想把课业分享给其他老师：
 To share your activity with other teachers:
 
-1. Open your Module Editor (pencil icon)
-2. On the **Module Details** card, click the **Settings** icon (a small gear — *not* the three-dot menu, and *not* the main Module Settings gear elsewhere in the editor)
-3. Add tags there to make it discoverable
+1. 打开 Module Editor（铅笔图示）｜ Open your Module Editor (pencil icon)
+2. 在 **Module Details** 卡片上点 **Settings** 图示（那个小齿轮 —— *不是*三点选单，也*不是*编辑器其他地方的 Module Settings 齿轮）
+   On the **Module Details** card, click the **Settings** icon — a small gear, *not* the three-dot menu and *not* the main Module Settings gear elsewhere in the editor
+3. 在那里加上标签，别人才搜得到
+   Add tags there so others can find it
 
+注意：资源库连结即使审核通过、公开了，仍然需要登录 SLS 才看得到。
 Note: gallery links require an SLS login to view, even once approved and public.
 
-## Known constraints
+## 已知限制 ｜ Known constraints
 
-| Constraint | Detail |
+| 限制 ｜ Constraint | 说明 ｜ Detail |
 |---|---|
-| SLS sandbox | Blocks all external URLs — every asset (xAPI library, images, fonts) must be embedded inline or base64-encoded inside the HTML |
-| Marks cap | 99 marks maximum for Interactive Response components |
-| ZIP structure | `index.html` must sit at the root — no nested folder |
-| Component type | Must be Interactive Response for xAPI score reporting to work at all |
-| File size | SLS limit is 500MB, but aim to keep the file under ~200KB for fast loading on student devices (mostly iPads) |
-| Mobile controls | Add on-screen touch buttons alongside keyboard controls — SLS activities are commonly used on iPads |
+| SLS sandbox | 阻挡所有外部网址：xAPI 程式库、图片、字型全都得内嵌或 base64 写进 HTML 里<br>Blocks all external URLs — every asset (xAPI library, images, fonts) must be inlined or base64-encoded inside the HTML |
+| 分数上限 ｜ Marks cap | Interactive Response 元件最高 99 分<br>99 marks maximum for Interactive Response components |
+| 压缩档结构 ｜ ZIP structure | `index.html` 必须在最外层，不可多包资料夹<br>`index.html` must sit at the root — no nested folder |
+| 元件类型 ｜ Component type | 必须是 Interactive Response，xAPI 记分才会运作<br>Must be Interactive Response for xAPI score reporting to work at all |
+| 档案大小 ｜ File size | SLS 上限 500MB，但请尽量控制在 200KB 以内，学生 iPad 才载得快<br>The SLS limit is 500MB, but aim to stay under ~200KB so it loads fast on student iPads |
+| 手机控制 ｜ Mobile controls | 除了键盘，一定要有画面上的触控按钮 —— SLS 课业多半在 iPad 上做<br>Provide on-screen touch buttons alongside keyboard controls — SLS activities are mostly used on iPads |
