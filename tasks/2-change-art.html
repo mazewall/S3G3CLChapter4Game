@@ -124,7 +124,7 @@ FRAMING: portrait 4:5. The character fills about 85% of the frame height, centre
 请用 Python（PIL + numpy）把这五张图做成游戏用的贴图，并换进 game.html 里。请照下面的做法：
 
 一、去背：用色键判断背景，而不是用边界填充 ——
-    r-g>45 且 b-g>45 且 g<140 的像素视为背景，alpha 设 0。
+    r-g&gt;45 且 b-g&gt;45 且 g&lt;140 的像素视为背景，alpha 设 0。
     （这样连被轮廓围住的洋红色小块，例如两脚之间、膝盖下方，也会一并清掉。）
 
 二、缩图前先把角色的颜色向外扩散几个像素（把透明区域填上最近的角色颜色），
@@ -151,7 +151,7 @@ FRAMING: portrait 4:5. The character fills about 85% of the frame height, centre
 Please use Python (PIL + numpy) to turn them into the game's sprite sheet and swap it into game.html. Do it like this:
 
 1. KEY OUT THE BACKGROUND with a colour test rather than a border flood-fill:
-   treat a pixel as background when r-g>45 and b-g>45 and g<140, and set its alpha to 0.
+   treat a pixel as background when r-g&gt;45 and b-g&gt;45 and g&lt;140, and set its alpha to 0.
    (This also clears magenta trapped inside the outline — between the ankles, under a bent knee.)
 
 2. BEFORE RESIZING, bleed the character's colours a few pixels outward into the transparent area,
@@ -199,8 +199,8 @@ Please use Python (PIL + numpy) to turn them into the game's sprite sheet and sw
 
 <div class="rule"></div>
 <footer>
-  <span class="zh">郑凯欣老师 · 百德中学母语部主任 ｜ MIT License</span>
-  <span class="en">Mdm Chun Kai Xin · HOD/MTL · Bukit View Secondary School ｜ MIT License</span>
+  <div class="zh">郑凯欣老师 · 百德中学母语部主任 ｜ MIT License</div>
+  <div class="en">Mdm Chun Kai Xin · HOD/MTL · Bukit View Secondary School ｜ MIT License</div>
 </footer>
 
 </div>

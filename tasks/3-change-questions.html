@@ -115,7 +115,7 @@ game.html 里有一段很长的图片编码（base64 字串），手打一定会
 三、在 game.html 里只替换以下几处，其余一个字都不要动：
    · const QS=[ … ];  → 换成新数组
    · const LVNAMES=[…]  → 换成「设定」里的两个关卡名称
-   · <title> 和 <div id="titleBar"> 里的标题 → 换成「设定」里的游戏标题
+   · &lt;title&gt; 和 &lt;div id="titleBar"&gt; 里的标题 → 换成「设定」里的游戏标题
    · 开场画面 showScr('⚔️',…) 与 showScr('📖',…) 里的课文名称与页码 → 换成「设定」里的内容
    · function lvDone() 里的三段完成语 → 换成「设定」里的三段
    · const G={… lives:5 …} 以及三处 G.lives=5 → 换成「设定」里的生命数
@@ -161,7 +161,7 @@ Please do the following:
 3. In game.html, replace ONLY the following, leaving everything else byte-for-byte untouched:
    · const QS=[ … ];  → the new array
    · const LVNAMES=[…]  → the two level names from the Settings sheet
-   · the title in <title> and <div id="titleBar">  → the game title from Settings
+   · the title in &lt;title&gt; and &lt;div id="titleBar"&gt;  → the game title from Settings
    · the text names and page numbers in showScr('⚔️',…) and showScr('📖',…)  → from Settings
    · the three closing-feedback strings in function lvDone()  → from Settings
    · const G={… lives:5 …} and the three G.lives=5  → the number of lives from Settings
@@ -252,8 +252,8 @@ Please do the following:
 
 <div class="rule"></div>
 <footer>
-  <span class="zh">郑凯欣老师 · 百德中学母语部主任 ｜ MIT License</span>
-  <span class="en">Mdm Chun Kai Xin · HOD/MTL · Bukit View Secondary School ｜ MIT License</span>
+  <div class="zh">郑凯欣老师 · 百德中学母语部主任 ｜ MIT License</div>
+  <div class="en">Mdm Chun Kai Xin · HOD/MTL · Bukit View Secondary School ｜ MIT License</div>
 </footer>
 
 </div>
