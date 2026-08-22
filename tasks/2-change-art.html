@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!-- 路径 2：换角色美术 ｜ Path 2: change the artwork -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路径 2：换角色美术 ｜ Path 2: Change the artwork</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+<div id="langbar"></div>
+
+<div class="crumb">
+  <a href="../index.html">🏠 <span class="zh">首页</span><span class="en">Home</span></a> ·
+  <a href="../index.html#build"><span class="zh">三条路径</span><span class="en">The three paths</span></a> ·
+  <span class="zh">路径 2：换角色美术</span><span class="en">Path 2: Change the artwork</span>
+</div>
+
+<div class="secHead" style="padding-top:22px">
+  <span class="badge zh">路径 2 · 约 30 分钟 · 不必碰程序码</span>
+  <span class="badge en">PATH 2 · ~30 min · no code</span>
+  <h2 class="zh">🎨 换角色美术</h2>
+  <h2 class="en">🎨 Change the artwork</h2>
+  <p class="zh">题目一题都不改，只把主角换成<strong>你们学校的校服、你们的吉祥物</strong>。学生看到画面里穿的是自己的校服，投入感完全不一样。</p>
+  <p class="en">Leave every question as it is and swap the character for <strong>your school's uniform or your mascot</strong>. Students engage differently when the figure on screen is wearing what they wear.</p>
+</div>
+
+<!-- ══════ 步骤 1：看看现在的贴图 ｜ step 1: see the current sheet ══════ -->
+<div class="card">
+  <span class="num">1</span>
+  <h2 class="zh">先看看现在的角色贴图</h2>
+  <h2 class="en">Look at the current sprite sheet first</h2>
+  <p class="zh">游戏用的是<strong>一张五格的横排图</strong>：站立、走路A、走路B、跳跃、摔落。你要做的就是同样五个动作的新图。</p>
+  <p class="en">The game uses <strong>one image with five frames in a row</strong>: stand, walk-A, walk-B, jump, fall. Your job is to make the same five poses.</p>
+  <div class="dl">
+    <a class="btn" href="../assets/sprite.png" download>🖼️
+      <span><span class="zh">下载现有贴图当参考</span><span class="en">Download the current sheet</span>
+      <span class="sub">sprite.png · 640×160</span></span></a>
+    <a class="btn ghost" href="../game.html" download>🎮
+      <span><span class="zh">下载游戏档案</span><span class="en">The game file</span>
+      <span class="sub">game.html</span></span></a>
+  </div>
+</div>
+
+<!-- ══════ 步骤 2：生成新角色 ｜ step 2: generate ══════ -->
+<div class="card">
+  <span class="num">2</span>
+  <h2 class="zh">用 AI 画出五个动作</h2>
+  <h2 class="en">Generate the five poses with AI</h2>
+  <p class="zh">打开会画图的 AI（ChatGPT 的图像功能、Gemini 等），把下面这段贴进去。<strong>一次画一张</strong>，画完再接着要下一个动作，五个动作的大小才会一致。</p>
+  <p class="en">Open an AI that generates images (ChatGPT's image tool, Gemini, …) and paste the prompt below. <strong>Do one pose per message</strong>, asking for the next pose in the same chat, so all five come out at the same scale.</p>
+
+  <div class="prompt zh">
+    <button class="btn copy" data-copy="a-zh" type="button">📋 复制提示语</button>
+    <pre id="a-zh">请画一个 2D 游戏角色，侧面朝右，全身，画面里只有这一个角色。
+
+背景：纯洋红色 #FF00FF，铺满整张画布。不要阴影、不要渐层、不要地面、不要边框、不要文字、不要浮水印。画面里除了角色以外什么都不要。
+
+角色：一名十五岁的新加坡中学生，短发整齐、符合仪容规范（不遮眉、不盖耳、不及衣领）。
+制服：（请改成你们学校的：例如「深蓝色运动上衣，两侧白色，左胸有小圆形校徽；黑色运动短裤；白色运动鞋、白色短袜」）
+
+画风：扁平色块的卡通像素风。用色简单、边缘干净利落，不要抗锯齿、不要柔边、不要渐层、不要发光。
+
+【最重要】角色必须是一个完整相连的整体：头发要和头连在一起、脖子连着上衣、上衣连着短裤、短裤连着大腿、腿连着鞋子。绝对不要在身体部位之间画出背景色、洋红色、白色或透明的细线、缝隙或轮廓。不要有任何悬空、断开的部件。
+
+动作：站立，双脚平放在一条看不见的地面上，双手自然垂在身体两侧。
+
+画面比例：直式 4:5。角色约占画面高度的 85%，居中，四周留一点均匀的空白，双脚接近画面底部。</pre>
+  </div>
+
+  <div class="prompt en">
+    <button class="btn copy" data-copy="a-en" type="button">📋 Copy the prompt</button>
+    <pre id="a-en">Create a 2D game character sprite, side view facing right, full body, single character only.
+
+BACKGROUND: solid pure magenta #FF00FF filling the entire canvas. No shadow, no gradient, no ground line, no border, no text, no watermark. Nothing in the frame except the character.
+
+CHARACTER: a 15-year-old Singaporean secondary school student with short, neat hair cut to school grooming standards — above the eyebrows, above the ears, clear of the collar.
+UNIFORM: (describe your own school's — e.g. "navy-blue PE polo with white side panels and a small round badge on the left chest; black PE shorts; white sports shoes and white ankle socks")
+
+STYLE: flat cel-shaded cartoon with a chunky pixel-art look. Limited flat colour palette, hard crisp edges, NO anti-aliasing, NO soft or blurred edges, NO gradients, NO glow.
+
+CRITICAL: the character must be ONE single connected silhouette. Hair merged into the head, neck joined to the shirt, shirt to the shorts, shorts to the thighs, legs to the shoes. Never draw a background-coloured, magenta, white or transparent line, gap or outline between body parts. No floating or detached pieces.
+
+POSE: standing idle, both feet flat on an invisible ground line, arms relaxed at the sides.
+
+FRAMING: portrait 4:5. The character fills about 85% of the frame height, centred, with a small even margin, feet near the bottom.</pre>
+  </div>
+
+  <h3 class="zh">接着在同一个对话里，依序要另外四个动作</h3>
+  <h3 class="en">Then ask for the other four poses in the same chat</h3>
+  <p class="zh">每次都加上这句：「<strong>同一个角色、同样画风、同样洋红背景、同样 4:5 构图，人物高度与脚底位置完全一致</strong>」，然后描述动作：</p>
+  <p class="en">Each time, add: "<strong>same character, same style, same magenta background, same 4:5 framing, identical character height and feet baseline</strong>", then describe the pose:</p>
+  <ul>
+    <li class="zh"><strong>走路 A</strong>：右脚在前、膝盖微弯，左脚在后，左手前摆、右手后摆。</li>
+    <li class="en"><strong>Walk A</strong>: right leg forward and slightly bent, left leg trailing, left arm forward, right arm back.</li>
+    <li class="zh"><strong>走路 B</strong>：反过来 —— 左脚在前，右手前摆。</li>
+    <li class="en"><strong>Walk B</strong>: the mirror stride — left leg forward, right arm forward.</li>
+    <li class="zh"><strong>跳跃</strong>：双脚离地收起、双手举高，像刚跳起来。</li>
+    <li class="en"><strong>Jump</strong>: both feet tucked up off the ground, arms raised, mid-leap.</li>
+    <li class="zh"><strong>摔落</strong>：身体后仰、双手张开、表情惊讶，像从平台上掉下去。</li>
+    <li class="en"><strong>Fall</strong>: body tipped backwards, arms flung out, surprised expression, as if falling off a platform.</li>
+  </ul>
+  <div class="note">
+    <p class="zh">看到这几种情况就重画：身体里透出洋红色、头发和头分开、人物周围有一圈光晕或轮廓、脚下有影子、五张图人物忽大忽小。</p>
+    <p class="en">Regenerate if you see: magenta showing through the body, hair sitting apart from the head, a halo or outline around the figure, a drop shadow, or the character changing size between poses.</p>
+  </div>
+</div>
+
+<!-- ══════ 步骤 3：交给 AI 合成 ｜ step 3: stitch ══════ -->
+<div class="card">
+  <span class="num">3</span>
+  <h2 class="zh">把五张图和游戏档案一起交给 AI</h2>
+  <h2 class="en">Hand the five images and the game file to an AI</h2>
+  <p class="zh">在 <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> 或 <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> 里上传<strong>五张图 + game.html</strong>，贴上这段：</p>
+  <p class="en">In <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> or <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, upload the <strong>five images plus game.html</strong> and paste this:</p>
+
+  <div class="prompt zh">
+    <button class="btn copy" data-copy="b-zh" type="button">📋 复制提示语</button>
+    <pre id="b-zh">我上传了五张角色图（顺序：站立、走路A、走路B、跳跃、摔落，背景都是洋红 #FF00FF），以及游戏档案 game.html。
+
+请用 Python（PIL + numpy）把这五张图做成游戏用的贴图，并换进 game.html 里。请照下面的做法：
+
+一、去背：用色键判断背景，而不是用边界填充 ——
+    r-g>45 且 b-g>45 且 g<140 的像素视为背景，alpha 设 0。
+    （这样连被轮廓围住的洋红色小块，例如两脚之间、膝盖下方，也会一并清掉。）
+
+二、缩图前先把角色的颜色向外扩散几个像素（把透明区域填上最近的角色颜色），
+    否则缩图时会把洋红混进边缘，出现粉红色光晕。
+    颜色与 alpha 两个通道分开用 LANCZOS 缩放，再合并。
+
+三、五格用【同一个缩放比例】，不要各自缩放到填满格子 ——
+    以最高的那一张决定比例（最高的姿势约占 150 像素），其余四张照同一比例缩。
+    每格 128×160，角色水平置中，脚底对齐同一条基线（约 y=158）。
+    横向拼成一张 640×160 的图。
+
+四、把这张图转成 base64，替换 game.html 里 sprite.src 的那一长串（只替换这一串，其他一个字都别动）。
+
+五、交件前请检查并告诉我：
+    · 每一格里角色的连通区块数量（理想是 1 块；若某格有好几块，代表身体断开了，请告诉我是哪一格）
+    · 五格的高度比例是否一致
+    · 最后把改好的 game.html 存成档案让我下载。</pre>
+  </div>
+
+  <div class="prompt en">
+    <button class="btn copy" data-copy="b-en" type="button">📋 Copy the prompt</button>
+    <pre id="b-en">I've attached five character images (in order: stand, walk-A, walk-B, jump, fall — all on a magenta #FF00FF background) and the game file game.html.
+
+Please use Python (PIL + numpy) to turn them into the game's sprite sheet and swap it into game.html. Do it like this:
+
+1. KEY OUT THE BACKGROUND with a colour test rather than a border flood-fill:
+   treat a pixel as background when r-g>45 and b-g>45 and g<140, and set its alpha to 0.
+   (This also clears magenta trapped inside the outline — between the ankles, under a bent knee.)
+
+2. BEFORE RESIZING, bleed the character's colours a few pixels outward into the transparent area,
+   otherwise the resize mixes magenta into the edges and leaves a pink halo.
+   Resize the colour and alpha channels separately with LANCZOS, then merge them.
+
+3. Use ONE SHARED SCALE for all five frames — do not resize each to fill its cell.
+   Take the scale from the tallest pose (about 150px tall) and apply it to all five.
+   Each cell is 128×160, character centred horizontally, all feet on the same baseline (about y=158).
+   Stitch the five cells into a single 640×160 image.
+
+4. Base64-encode that image and replace the long string in sprite.src inside game.html.
+   Change nothing else in the file.
+
+5. Before handing it back, check and report:
+   · the number of connected components in each frame (1 is ideal; more than one means the body
+     is broken into pieces — tell me which frame)
+   · whether the five frames came out at consistent heights
+   · then save the modified game.html as a file I can download.</pre>
+  </div>
+</div>
+
+<!-- ══════ 步骤 4：试玩与发布 ｜ step 4: test and publish ══════ -->
+<div class="card">
+  <span class="num">4</span>
+  <h2 class="zh">试玩，然后放上网</h2>
+  <h2 class="en">Test it, then publish</h2>
+  <ul>
+    <li class="zh">把 AI 给的 game.html 存下来<strong>双击打开</strong>：站着、走动、跳起来、生命扣完摔下去，四个动作都看一遍。</li>
+    <li class="en">Save the game.html the AI returns and <strong>double-click it</strong>: check standing, walking, jumping, and the fall when lives run out.</li>
+    <li class="zh">角色脚底要刚好踩在平台上，走动时不左右抖 —— 程式会自己量图，通常不必调。</li>
+    <li class="en">Feet should sit flush on the platform and not jitter while walking — the game measures the sheet itself, so this usually just works.</li>
+    <li class="zh">没问题的话，照 <a href="3-change-questions.html">路径 3 的步骤 5</a> 上传到 GitHub 覆盖旧档。</li>
+    <li class="en">Happy with it? Upload it to GitHub over the old file, following <a href="3-change-questions.html">step 5 of Path 3</a>.</li>
+  </ul>
+  <div class="note">
+    <p class="zh">想知道这一整套是怎么做出来的（含 Python 脚本）：<a href="../docs/sprite-pipeline.md">docs/sprite-pipeline.md</a>。</p>
+    <p class="en">Want the whole method with the Python scripts: <a href="../docs/sprite-pipeline.md">docs/sprite-pipeline.md</a>.</p>
+  </div>
+</div>
+
+<div class="center">
+  <a class="back" href="../index.html#build"><span class="zh">← 回三条路径</span><span class="en">← Back to the three paths</span></a>
+</div>
+
+<div class="rule"></div>
+<footer>
+  <span class="zh">郑凯欣老师 · 百德中学母语部主任 ｜ MIT License</span>
+  <span class="en">Mdm Chun Kai Xin · HOD/MTL · Bukit View Secondary School ｜ MIT License</span>
+</footer>
+
+</div>
+</body>
+</html>

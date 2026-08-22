@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!-- 路径 1：原样拿去用 ｜ Path 1: use it as it is -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路径 1：原样拿去用 ｜ Path 1: Use it as it is</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+<div id="langbar"></div>
+
+<div class="crumb">
+  <a href="../index.html">🏠 <span class="zh">首页</span><span class="en">Home</span></a> ·
+  <a href="../index.html#build"><span class="zh">三条路径</span><span class="en">The three paths</span></a> ·
+  <span class="zh">路径 1：原样拿去用</span><span class="en">Path 1: Use it as it is</span>
+</div>
+
+<div class="secHead" style="padding-top:22px">
+  <span class="badge zh">路径 1 · 约 10 分钟 · 不必碰程序码</span>
+  <span class="badge en">PATH 1 · ~10 min · no code at all</span>
+  <h2 class="zh">🚀 原样拿去用</h2>
+  <h2 class="en">🚀 Use it as it is</h2>
+  <p class="zh">游戏内容一个字都不改，只是把它变成<strong>你自己的网址</strong>，发给你的学生。做完这条路径，你会有一个可以随时分享的链接，以及（如果需要）一个会自动记分到 SLS 教师后台的版本。</p>
+  <p class="en">Change nothing in the game — just turn it into <strong>your own web address</strong> and hand it to your students. By the end you'll have a link you can share anytime, plus (if you want it) a version that reports scores straight into the SLS teacher gradebook.</p>
+</div>
+
+<!-- ══════ 先试玩 ｜ try it first ══════ -->
+<div class="card">
+  <span class="num">0</span>
+  <h2 class="zh">先玩一遍，确认这是你要的</h2>
+  <h2 class="en">Play it once first</h2>
+  <p class="zh">下面这个档案双击就能在浏览器里打开，不必上传任何地方、也不必联网。想先给同事看看，直接把这个档案传给他们也行。</p>
+  <p class="en">Double-click the file below and it opens in your browser — nothing to upload, no internet needed. Want to show a colleague? Just send them the file.</p>
+  <div class="dl">
+    <a class="btn" href="../game.html" download>⬇️ <span class="zh">下载游戏档案 game.html</span><span class="en">Download the game (game.html)</span></a>
+    <a class="btn ghost" href="../game.html" target="_blank" rel="noopener">▶️ <span class="zh">先在这里试玩</span><span class="en">Play it here first</span></a>
+  </div>
+</div>
+
+<!-- ══════ 步骤 1：账号 ｜ step 1: account ══════ -->
+<div class="card">
+  <span class="num">1</span>
+  <h2 class="zh">开一个 GitHub 账号（第一次才需要，约 3 分钟）</h2>
+  <h2 class="en">Create a GitHub account (first time only, ~3 min)</h2>
+  <p class="zh">GitHub 是一个免费放网页的地方。已经有账号的话，跳到步骤 2。</p>
+  <p class="en">GitHub is a free place to host web pages. Already have an account? Skip to step 2.</p>
+  <ol>
+    <li class="zh">打开 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>。</li>
+    <li class="en">Go to <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>.</li>
+    <li class="zh">填 <strong>电邮地址</strong>（建议用个人电邮，不要用学校的公务电邮，以免日后转换学校时失去账号）。</li>
+    <li class="en">Enter your <strong>email</strong> — a personal address is better than a school one, so you don't lose the account if you move schools.</li>
+    <li class="zh">设一个 <strong>密码</strong>，再取一个 <strong>用户名</strong>（会出现在你的网址里，例如 <code>msLee-cl</code>，建议简短、全小写、不含空格）。</li>
+    <li class="en">Set a <strong>password</strong> and pick a <strong>username</strong> — it becomes part of your web address (e.g. <code>msLee-cl</code>), so keep it short, lowercase, no spaces.</li>
+    <li class="zh">收电邮里的验证码，填进去。</li>
+    <li class="en">Enter the verification code sent to your email.</li>
+    <li class="zh">问你要不要付费方案时，选 <strong>Free</strong> 就好，这个用途完全够用。</li>
+    <li class="en">When asked about plans, choose <strong>Free</strong> — it's more than enough for this.</li>
+  </ol>
+  <div class="note">
+    <p class="zh">💡 用户名会变成网址的一部分：<code>https://<b>你的用户名</b>.github.io/……</code>，学生会看到，取个像样的。</p>
+    <p class="en">💡 Your username shows up in the address students see: <code>https://<b>your-username</b>.github.io/…</code> — pick something presentable.</p>
+  </div>
+</div>
+
+<!-- ══════ 步骤 2：复制 repo ｜ step 2: fork ══════ -->
+<div class="card">
+  <span class="num">2</span>
+  <h2 class="zh">把这个游戏复制到你的账号（Fork）</h2>
+  <h2 class="en">Copy the game into your account (Fork)</h2>
+  <ol>
+    <li class="zh">打开 <a href="https://github.com/kaixinbuilds/S3G3CLArgumentativeAdventure" target="_blank" rel="noopener">原始 repo</a>。</li>
+    <li class="en">Open the <a href="https://github.com/kaixinbuilds/S3G3CLArgumentativeAdventure" target="_blank" rel="noopener">original repo</a>.</li>
+    <li class="zh">按右上角的 <strong>Fork</strong> → <strong>Create fork</strong>。</li>
+    <li class="en">Click <strong>Fork</strong> at the top right → <strong>Create fork</strong>.</li>
+    <li class="zh">几秒后，你的账号下就有一份一模一样的复制品了 —— 你怎么改都不会影响到原版。</li>
+    <li class="en">A few seconds later you have your own identical copy — nothing you do to it affects the original.</li>
+  </ol>
+</div>
+
+<!-- ══════ 步骤 3：开启 Pages ｜ step 3: pages ══════ -->
+<div class="card">
+  <span class="num">3</span>
+  <h2 class="zh">开启网页功能（GitHub Pages）</h2>
+  <h2 class="en">Switch the web page on (GitHub Pages)</h2>
+  <ol>
+    <li class="zh">在<strong>你 fork 的那个 repo</strong> 里，点上方的 <strong>Settings</strong>。</li>
+    <li class="en">In <strong>your forked repo</strong>, click <strong>Settings</strong> at the top.</li>
+    <li class="zh">左侧栏找到 <strong>Pages</strong>。</li>
+    <li class="en">Find <strong>Pages</strong> in the left sidebar.</li>
+    <li class="zh"><strong>Source</strong> 选 <code>Deploy from a branch</code>；<strong>Branch</strong> 选 <code>main</code>，资料夹选 <code>/ (root)</code>，按 <strong>Save</strong>。</li>
+    <li class="en">Under <strong>Source</strong> choose <code>Deploy from a branch</code>; set <strong>Branch</strong> to <code>main</code> and the folder to <code>/ (root)</code>, then <strong>Save</strong>.</li>
+    <li class="zh">等 1–2 分钟，重新整理这一页，顶端会出现一个绿框和你的网址。</li>
+    <li class="en">Wait 1–2 minutes and refresh the page; a green box appears at the top with your address.</li>
+  </ol>
+  <div class="note">
+    <p class="zh">你的网址会长这样：<br><code>https://你的用户名.github.io/S3G3CLArgumentativeAdventure/</code><br>学生要<strong>直接进游戏</strong>的话，网址后面加上 <code>game.html</code>。</p>
+    <p class="en">Your address will look like this:<br><code>https://your-username.github.io/S3G3CLArgumentativeAdventure/</code><br>To send students <strong>straight into the game</strong>, add <code>game.html</code> to the end.</p>
+  </div>
+</div>
+
+<!-- ══════ 步骤 4：发给学生 ｜ step 4: share ══════ -->
+<div class="card">
+  <span class="num">4</span>
+  <h2 class="zh">发给学生</h2>
+  <h2 class="en">Hand it to your students</h2>
+  <ul>
+    <li class="zh">先自己在手机和 iPad 上各开一次，确认按钮灵敏、声音正常。</li>
+    <li class="en">Open it once on a phone and once on an iPad yourself; check the buttons respond and the sound works.</li>
+    <li class="zh">把网址贴到 Google Classroom、SLS 公告，或用任何免费的 QR code 网站做成二维码，投影在白板上。</li>
+    <li class="en">Paste the link into Google Classroom or an SLS announcement, or turn it into a QR code with any free generator and project it.</li>
+    <li class="zh">课堂小提醒：右下角 <strong>🔊</strong> 是总静音、<strong>🎵</strong> 只关音乐 —— 二十台 iPad 一起响的时候用得上。</li>
+    <li class="en">Classroom tip: <strong>🔊</strong> at the bottom right mutes everything and <strong>🎵</strong> mutes just the music — useful with twenty iPads in one room.</li>
+  </ul>
+</div>
+
+<!-- ══════ 步骤 5：SLS ｜ step 5: SLS ══════ -->
+<div class="card">
+  <span class="num">5</span>
+  <h2 class="zh">（可选）要让分数自动进 SLS 教师后台</h2>
+  <h2 class="en">(Optional) Get the scores into your SLS gradebook</h2>
+  <p class="zh">上面那个版本，学生只在自己画面上看到分数。如果你想在 <strong>SLS 教师后台的 Gradebook</strong> 里直接看到全班成绩、不必收作业也不必改分，就改用 SLS 版。</p>
+  <p class="en">With the version above, students only see their own score on screen. If you want the whole class's marks to appear in the <strong>SLS teacher gradebook</strong> — nothing to collect, nothing to mark — use the SLS build instead.</p>
+  <div class="dl">
+    <a class="btn" href="../sls/index.html" download="index.html">⬇️ <span class="zh">下载 SLS 版 index.html</span><span class="en">Download the SLS build (index.html)</span></a>
+  </div>
+  <ol>
+    <li class="zh">把下载到的档案<strong>压缩成 .zip</strong>（档名必须是 <code>index.html</code>，而且要在压缩档的最外层，不要多包一层资料夹）。</li>
+    <li class="en"><strong>Zip the downloaded file</strong>. It must be named <code>index.html</code> and sit at the top level of the archive — don't wrap it in a folder.</li>
+    <li class="zh">在 SLS 课业里选 <strong>Question → Free Response → Interactive Response</strong>（选 Text/Media 只会记「完成」，不记分）。</li>
+    <li class="en">In SLS choose <strong>Question → Free Response → Interactive Response</strong>. Text/Media only records "completed" and no mark.</li>
+    <li class="zh">上传 zip，<strong>Maximum Marks 设 20</strong>。</li>
+    <li class="en">Upload the zip and set <strong>Maximum Marks to 20</strong>.</li>
+    <li class="zh">自己用学生视角做一次，再回教师后台确认分数有出现。</li>
+    <li class="en">Do one run as a student, then check the gradebook to confirm the score arrived.</li>
+  </ol>
+  <p class="zh">完整步骤与疑难排解：<a href="../docs/sls-deployment.md">docs/sls-deployment.md</a>；背后原理：<a href="../docs/xapi-scoring-wrapper.md">docs/xapi-scoring-wrapper.md</a>。</p>
+  <p class="en">Full walkthrough and troubleshooting: <a href="../docs/sls-deployment.md">docs/sls-deployment.md</a>; how it works underneath: <a href="../docs/xapi-scoring-wrapper.md">docs/xapi-scoring-wrapper.md</a>.</p>
+</div>
+
+<div class="note warn">
+  <p class="zh">⚠️ 卡住了？最常见的两件事：① Pages 那一页忘了按 <strong>Save</strong>；② 刚存好就去开网址 —— 再等两分钟，重新整理。</p>
+  <p class="en">⚠️ Stuck? The two usual causes: ① you didn't press <strong>Save</strong> on the Pages screen; ② you opened the address too soon — wait two minutes and refresh.</p>
+</div>
+
+<div class="center">
+  <a class="back" href="../index.html#build"><span class="zh">← 回三条路径</span><span class="en">← Back to the three paths</span></a>
+</div>
+
+<div class="rule"></div>
+<footer>
+  <span class="zh">郑凯欣老师 · 百德中学母语部主任 ｜ MIT License</span>
+  <span class="en">Mdm Chun Kai Xin · HOD/MTL · Bukit View Secondary School ｜ MIT License</span>
+</footer>
+
+</div>
+</body>
+</html>

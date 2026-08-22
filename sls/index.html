@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded',()=>XAPIUtils.init());
   <div class="hc"><span style="font-size:13px">🗺️</span>&nbsp;<span class="hc-lbl">关卡</span>&nbsp;<span class="hc-val" id="hLv">第一关</span></div>
   <div class="hc"><span style="font-size:13px">⭐</span>&nbsp;<span class="hc-lbl">得分</span>&nbsp;<span class="hc-val" id="hSc">0</span></div>
   <div class="hc"><span style="font-size:13px">❓</span>&nbsp;<span class="hc-lbl">题目</span>&nbsp;<span class="hc-val" id="hPg">0/10</span></div>
-  <div class="hc"><span style="font-size:13px">❤️</span>&nbsp;<span class="hc-lbl">生命</span>&nbsp;<span class="hc-val" id="hLf">6</span></div>
+  <div class="hc"><span style="font-size:13px">❤️</span>&nbsp;<span class="hc-lbl">生命</span>&nbsp;<span class="hc-val" id="hLf">5</span></div>
 </div>
 
 <div id="canvasWrap">
@@ -513,7 +513,7 @@ try{if(localStorage.getItem('cl_bgm')==='0')BGM.on=false}catch(e){}
 // ════════════════════════════════════════════════
 //  GAME STATE
 // ════════════════════════════════════════════════
-const G={lv:0,sc:0,lives:6,ans:0,screen:'start',curB:null,scrAct:null,msel:[]};
+const G={lv:0,sc:0,lives:5,ans:0,screen:'start',curB:null,scrAct:null,msel:[]};
 const CW=800,CH=400,GY=356,WW=1550,GR=1380,JV=-615;
 const P={x:80,y:0,w:34,h:62,vx:0,vy:0,gnd:false,face:1,wf:0,wt:0,inv:0,dead:false};
 let plats=[],blks=[],parts=[],clouds=[],camX=0;
@@ -579,9 +579,9 @@ const TH=[
 // ════════════════════════════════════════════════
 //  GAME LOOP
 // ════════════════════════════════════════════════
-let lastT=0;
+let lastT=0,tAcc=0;
 function loop(ts){
-  const dt=Math.min((ts-lastT)/1000,.05);lastT=ts;
+  const dt=Math.min((ts-lastT)/1000,.05);lastT=ts;tAcc+=dt;
   if(G.screen==='playing')upd(dt);
   const d=G.screen!=='playing';
   if(d!==BGM.ducked){BGM.ducked=d;BGM.duck(d)}
@@ -693,14 +693,14 @@ function rend(){
       cx.fillStyle='#6b4c0e';rr(b.x,b.y+dy,b.w,b.h,5);
       cx.fillStyle='#4d3508';rr(b.x+3,b.y+dy+3,b.w-6,b.h-6,3);
     }else{
+      const by=dy+Math.sin(tAcc*2.4+b.x*.045)*2.4;   // 轻轻上下浮动 ｜ gentle idle bob
       cx.shadowColor='#FFC72C';cx.shadowBlur=10;
-      cx.fillStyle='#c8900a';rr(b.x-1,b.y+dy-1,b.w+2,b.h+2,6);
+      cx.fillStyle='#c8900a';rr(b.x-1,b.y+by-1,b.w+2,b.h+2,6);
       cx.shadowBlur=0;
-      cx.fillStyle='#FFC72C';rr(b.x,b.y+dy,b.w,b.h,5);
-      cx.fillStyle='#b07808';rr(b.x+3,b.y+dy+3,b.w-6,b.h-6,3);
+      cx.fillStyle='#FFC72C';rr(b.x,b.y+by,b.w,b.h,5);
       cx.fillStyle='#fff8d0';cx.font='bold 20px Arial';
       cx.textAlign='center';cx.textBaseline='middle';
-      cx.fillText('？',b.x+b.w/2,b.y+dy+b.h/2);
+      cx.fillText('？',b.x+b.w/2,b.y+by+b.h/2);
     }
   });
   parts.forEach(p=>{
@@ -743,7 +743,7 @@ function rr(x,y,w,h,r){
 //   ① sprite 图档脚下常有大片透明留白 → 不修正的话角色会浮在平台上方
 //   ② 三帧的人物在各自格子里位置不一 → 不修正的话跑起来会左右抖
 // 换成自己的 sprite 也不必改这里，程式会重新量。
-const DRAW_H=62;           // 角色画出来的高度（脚底到头顶），想放大缩小改这个
+const DRAW_H=74;           // 角色画出来的高度（脚底到头顶），想放大缩小改这个
 let spriteBox=null,spriteRefH=160;
 function measureSprite(){
   const fw=sprite.width/NFR,fh=sprite.height;
@@ -955,7 +955,7 @@ function lvDone(){
       <div style="font-size:13px;color:rgba(255,255,255,.4);margin-top:6px">你已复习了单元三，也预习了单元四。<br>期待老师回来后继续深入学习！</div>
       <div class="credit">游戏设计与内容：郑凯欣老师（百德中学母语部主任）<br>Mdm Chun Kai Xin · HOD/MTL · Bukit View Secondary School<br>本游戏模式可自由复制、改编，欢迎标注原创来源。</div>`,
       '再玩一次 🔄',
-      ()=>{G.lv=0;G.sc=0;G.lives=6;hideScr();buildLv(0);G.screen='playing'});
+      ()=>{G.lv=0;G.sc=0;G.lives=5;hideScr();buildLv(0);G.screen='playing'});
   }else{
     SFX.level();
     G.lv=1;
@@ -991,7 +991,7 @@ function gameOver(){
   showScr('💔','生命值用完了！',
     `当前得分：${G.sc} 分<br>别灰心，再试一次！`,
     '重新挑战本关 🔄',
-    ()=>{G.lives=6;hideScr();buildLv(G.lv);G.screen='playing'});
+    ()=>{G.lives=5;hideScr();buildLv(G.lv);G.screen='playing'});
 }
 
 // ════════════════════════════════════════════════
@@ -1015,7 +1015,7 @@ showScr('⚔️','中三G3华文论证冒险',
   `<div style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.9">
     跳起来撞击 <strong style="color:#FFC72C">？方块</strong> 回答题目<br>
     答对 +1分 ｜ 答错 −1 条生命<br>
-    共 <strong style="color:#FFC72C">20题，满分20分</strong>，生命值 <strong style="color:#ff8888">❤️×6</strong>，加油！
+    共 <strong style="color:#FFC72C">20题，满分20分</strong>，生命值 <strong style="color:#ff8888">❤️×5</strong>，加油！
   </div>
   <div class="credit">游戏设计与内容：郑凯欣老师（百德中学母语部主任）<br>Mdm Chun Kai Xin · HOD/MTL · Bukit View Secondary School<br>本游戏模式可自由复制、改编，欢迎标注原创来源。</div>`,
   '开始游戏 ▶',
@@ -1030,7 +1030,7 @@ showScr('⚔️','中三G3华文论证冒险',
         帮助你巩固对<strong>举例论证法</strong>和<strong>引用论证法</strong>的认识。
       </div>`,
       '好了，开始游戏 ▶',
-      ()=>{hideScr();G.lv=0;G.sc=0;G.lives=6;buildLv(0);G.screen='playing'});
+      ()=>{hideScr();G.lv=0;G.sc=0;G.lives=5;buildLv(0);G.screen='playing'});
   });
 
 buildLv(0);
