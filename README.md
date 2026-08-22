@@ -34,8 +34,12 @@ Built by a Chinese Language teacher, mostly through conversation with Claude (An
 - **6 lives** instead of the usual 3 — a deliberate accommodation so lower-readiness students can complete the activity without frustration
 - Custom character sprite (school PE uniform), so it feels made *for* these students specifically
 - **校色介面**（蓝 · 绿 · 黄）+ **三层视差山峦背景** —— 角色往前跑，远山慢、近山快，画面有纵深
-- **音效**（跳跃 / 撞方块 / 答对 / 答错 / 过关 / 通关）—— 以 Web Audio 即时合成，**没有外部音档**，SLS sandbox 也能响。
-  HUD 右上角 🔊 可一键静音（选择会记住），课堂上不必担心二十台 iPad 一起吵
+- **音效 + 背景音乐** —— 全部以 Web Audio **即时合成**，没有任何外部音档：档案不变大、SLS sandbox 也能响、
+  也不牵涉任何音乐版权（旋律是这个 repo 自己写的，可自由改）。
+  - 音效：跳跃 / 撞方块 / 答对（上行琶音）/ 答错 / 掉下去 / 过关 / 通关
+  - BGM：8 小节 chiptune 循环，**答题时会自动压低音量**，方便学生读题
+  - 控制列右下角两颗钮：**🔊 总开关**（音效＋音乐全静音）、**🎵 只关音乐**。选择会记住，
+    课堂上不必担心二十台 iPad 一起吵
 - 手机 / iPad / 电脑都能玩（画面下方有 ◀ ▶ 跳！三个触控按钮）
 
 ---
@@ -102,18 +106,24 @@ Pages 会在一两分钟内自动更新，**不必安装任何软件**。
 | 想改什么 | 改哪里 | 大约行数 |
 |----------|--------|----------|
 | 浏览器分页标题 | `<title>…</title>` | 22 |
-| 游戏标题（画面顶端那行）| `<div id="titleBar"><h1>…</h1></div>` | 156 |
-| 题目内容 | `const QS=[…]` | 217 |
-| 关卡名称 | `const LVNAMES=[…]` | 341 |
-| 每关题目范围 | `const LV_Q=[[0,9],[10,19]]` | 342 |
-| 音效（音高、长短、开关预设）| `const SFX={…}` | 349 |
-| 生命数（预设 6）| `const G={… lives:6 …}`，另见 `gameOver()` 与「再玩一次」里的 `G.lives=6` | 390 |
-| 天空 / 地面 / 山峦配色 | `const TH=[…]`（`s1,s2`=天空，`g,p,pt`=地面平台，`m`=三层山，`cap`=山顶）| 444 |
-| 角色 sprite | `sprite.src='data:image/png;base64,…'`（三帧：站立／跑A／跑B）| 510 |
-| 山峦高低 / 视差速度 | `function drawMountains()`（`camX*.09` 等数字越大跑越快）| 530 |
-| 过关说明、课本页码、分级评语 | `function lvDone()` | 768 |
-| 开场说明、课本页码 | 档案最后的 `showScr('⚔️', …)` | 829 |
-| 介面配色（HUD、按钮、题目框）| `<style>` 区块，第 17–144 行 | 17 |
+| 游戏标题（画面顶端那行）| `<div id="titleBar"><h1>…</h1></div>` | 167 |
+| 题目内容 | `const QS=[…]` | 231 |
+| 关卡名称 | `const LVNAMES=[…]` | 355 |
+| 每关题目范围 | `const LV_Q=[[0,9],[10,19]]` | 356 |
+| 音效（音高、长短）| `const SFX={…}` | 363 |
+| 背景音乐（旋律、低音、速度 bpm）| `const BGM={…}`，`mel`／`bass` 每 8 个数字一小节 | 408 |
+| 生命数（预设 6）| `const G={… lives:6 …}`，另见 `gameOver()` 与「再玩一次」里的 `G.lives=6` | 482 |
+| 天空 / 地面 / 山峦配色 | `const TH=[…]`（`s1,s2`=天空，`g,p,pt`=地面平台，`m`=三层山，`cap`=山顶）| 536 |
+| 角色 sprite | `sprite.src='data:image/png;base64,…'`（三帧：站立／跑A／跑B）| 604 |
+| 山峦高低 / 视差速度 | `function drawMountains()`（`camX*.09` 等数字越大跑越快）| 624 |
+| 角色大小 | `const DRAW_H=62`（脚底到头顶的像素高度）| 704 |
+| 过关说明、课本页码、分级评语 | `function lvDone()` | 896 |
+| 开场说明、课本页码 | 档案最后的 `showScr('⚔️', …)` | 957 |
+| 介面配色（HUD、按钮、题目框）| `<style>` 区块，第 17–158 行 | 17 |
+
+> 换自己的角色 sprite：三帧横排一张图（站立／跑A／跑B），转成 base64 贴进 `sprite.src` 即可。
+> 图档脚下有多少透明留白都没关系 —— 程式载入时会自动量出人物真正的范围，
+> 让脚底刚好踩在平台上、跑起来不左右抖（见 `measureSprite()`）。做法见 [docs/sprite-pipeline.md](docs/sprite-pipeline.md)。
 
 > 行数以根目录 `index.html` 为准；`sls/index.html` 因为多了 xAPI 程序码，行数会往后挪。
 
@@ -123,7 +133,7 @@ Pages 会在一两分钟内自动更新，**不必安装任何软件**。
 - **选项长度尽量一致**，避免学生靠「哪个最长」猜答案。
 - 中文引号用 `「」` 或 `"…"`；字串里要用单引号 `'` 请写成 `\'`。
 - 每题的 `{...}` 之间别漏了逗号 `,`。
-- **改完自己从头玩一遍**：20 题都能开、配对题能提交、分数与生命正常、三档结束评语合理、iPad 上三个按钮灵敏、🔊 静音钮有反应。
+- **改完自己从头玩一遍**：20 题都能开、配对题能提交、分数与生命正常、三档结束评语合理、iPad 上三个按钮灵敏、🔊 与 🎵 两颗钮有反应。
 - 画面卡在开场 = 多半是 `QS` 数组少了逗号或引号没关好。按 F12 → Console 看红字，通常会直接指出第几行。
 
 Try to replicate the whole thing from scratch? Start with [docs/rebuild-guide.md](docs/rebuild-guide.md), or just paste the whole `index.html` to Claude/ChatGPT and ask it to explain the parts you want to change.
