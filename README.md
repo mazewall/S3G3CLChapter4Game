@@ -114,16 +114,17 @@ Pages 会在一两分钟内自动更新，**不必安装任何软件**。
 | 背景音乐（旋律、低音、速度 bpm）| `const BGM={…}`，`mel`／`bass` 每 8 个数字一小节 | 408 |
 | 生命数（预设 6）| `const G={… lives:6 …}`，另见 `gameOver()` 与「再玩一次」里的 `G.lives=6` | 482 |
 | 天空 / 地面 / 山峦配色 | `const TH=[…]`（`s1,s2`=天空，`g,p,pt`=地面平台，`m`=三层山，`cap`=山顶）| 536 |
-| 角色 sprite | `sprite.src='data:image/png;base64,…'`（三帧：站立／跑A／跑B）| 604 |
+| 角色 sprite | `sprite.src='data:image/png;base64,…'`（五帧：站立／走A／走B／跳跃／摔落）| 612 |
 | 山峦高低 / 视差速度 | `function drawMountains()`（`camX*.09` 等数字越大跑越快）| 624 |
-| 角色大小 | `const DRAW_H=62`（脚底到头顶的像素高度）| 704 |
+| 角色大小 | `const DRAW_H=62`（脚底到头顶的像素高度）| 712 |
 | 过关说明、课本页码、分级评语 | `function lvDone()` | 896 |
 | 开场说明、课本页码 | 档案最后的 `showScr('⚔️', …)` | 957 |
 | 介面配色（HUD、按钮、题目框）| `<style>` 区块，第 17–158 行 | 17 |
 
-> 换自己的角色 sprite：三帧横排一张图（站立／跑A／跑B），转成 base64 贴进 `sprite.src` 即可。
+> 换自己的角色 sprite：五帧横排一张图（站立／走A／走B／跳跃／摔落），转成 base64 贴进 `sprite.src` 即可；
+> 帧数与顺序写在 `const NFR=5,FR={…}` 一行，改格数只要改它。
 > 图档脚下有多少透明留白都没关系 —— 程式载入时会自动量出人物真正的范围，
-> 让脚底刚好踩在平台上、跑起来不左右抖（见 `measureSprite()`）。做法见 [docs/sprite-pipeline.md](docs/sprite-pipeline.md)。
+> 让脚底刚好踩在平台上、走起来不左右抖（见 `measureSprite()`）。做法见 [docs/sprite-pipeline.md](docs/sprite-pipeline.md)。
 
 > 行数以根目录 `index.html` 为准；`sls/index.html` 因为多了 xAPI 程序码，行数会往后挪。
 
