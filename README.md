@@ -86,6 +86,8 @@ Both builds are identical in content, questions, scoring, lives and closing feed
   - The BGM is an 8-bar chiptune loop that **ducks automatically while a question is open**
   - Bottom right of the control bar: **🔊 mute everything**, **🎵 music only**; the choice is remembered, so twenty iPads won't blare at once
 - Plays on phone, iPad and computer (◀ ▶ 跳！ touch buttons sit below the canvas)
+- **画面随窗口大小自动铺满**，投影或全屏时人物与山峦一起放大；控制列右下角有 **⛶ 全屏**按钮
+  **The view fills the whole window**, rescaling live as the window resizes — handy on a projector; a **⛶ fullscreen** button sits at the bottom right
 - **A single self-contained HTML file**: vanilla JavaScript + HTML5 Canvas, no build tools, sprite embedded as base64, works offline
 
 ---

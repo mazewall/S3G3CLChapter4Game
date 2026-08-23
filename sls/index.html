@@ -22,35 +22,37 @@
 <title>中三G3华文论证冒险：远亲不如近邻 × 沟通面面观</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
 body{
   background:#062033;
   display:flex;flex-direction:column;align-items:center;
-  min-height:100vh;padding:6px;
+  height:100vh;height:100dvh;overflow:hidden;padding:0;
   font-family:'Microsoft YaHei','PingFang SC','Heiti SC','SimHei',sans-serif;
   color:#fff
 }
-#wrapper{width:100%;max-width:820px}
-#titleBar{text-align:center;padding:5px 0 3px}
+/* 整个视窗铺满：wrapper 纵向排版，画布吃掉剩下的所有高度 */
+#wrapper{width:100%;height:100%;display:flex;flex-direction:column;min-height:0}
+#titleBar{text-align:center;padding:4px 0 2px;flex:none}
 #titleBar h1{font-size:16px;font-weight:900;letter-spacing:2px;color:#FFC72C}
 /* HUD */
 #hud{
   display:flex;justify-content:space-between;align-items:center;
   background:rgba(10,58,92,.97);border:2px solid #FFC72C;border-bottom:none;
-  border-radius:12px 12px 0 0;padding:5px 10px;gap:4px;flex-wrap:wrap
+  border-radius:0;padding:5px 10px;gap:4px;flex-wrap:wrap;flex:none
 }
 .hc{display:flex;align-items:center;gap:3px;padding:3px 7px;
   background:rgba(0,0,0,.3);border-radius:7px;border:1px solid rgba(255,199,44,.15)}
 .hc-lbl{color:rgba(255,255,255,.38);font-size:10px}
 .hc-val{color:#FFC72C;font-size:13px;font-weight:900}
 /* Canvas */
-#canvasWrap{position:relative}
-#gc{display:block;width:100%;border-left:2px solid #FFC72C;border-right:2px solid #FFC72C}
-#pbar{height:5px;background:rgba(10,58,92,.97);border-left:2px solid #FFC72C;border-right:2px solid #FFC72C;overflow:hidden}
+#canvasWrap{position:relative;flex:1 1 auto;min-height:0;display:flex}
+#gc{display:block;width:100%;height:100%;border-left:2px solid #FFC72C;border-right:2px solid #FFC72C}
+#pbar{flex:none;height:5px;background:rgba(10,58,92,.97);border-left:2px solid #FFC72C;border-right:2px solid #FFC72C;overflow:hidden}
 #pfill{height:100%;background:linear-gradient(90deg,#FFC72C,#3fae63);transition:width .3s;width:0%}
 /* Controls */
 #ctrls{
   background:rgba(10,58,92,.97);border:2px solid #FFC72C;border-top:none;
-  border-radius:0 0 12px 12px;padding:7px;
+  border-radius:0;padding:7px;flex:none;
   display:flex;justify-content:center;align-items:center;gap:8px
 }
 .cbtn{
@@ -67,7 +69,7 @@ body{
   border-color:#8fe3b6;border-radius:50%;letter-spacing:1px
 }
 #jumpBtn:active,#jumpBtn.pr{background:#2fc27c}
-#keyHint{text-align:center;font-size:10px;color:rgba(255,255,255,.18);margin-top:3px}
+#keyHint{text-align:center;font-size:10px;color:rgba(255,255,255,.18);padding:2px 0 3px;flex:none}
 /* 音效 / 音乐开关（放在控制列右侧，iPad 上好按）*/
 #ctrls{position:relative}
 #audioGrp{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;gap:6px}
@@ -89,7 +91,7 @@ body{
   border:2px solid #FFC72C;border-radius:18px;
   padding:20px 18px;width:94%;max-width:580px;text-align:center;
   animation:popIn .24s cubic-bezier(.34,1.56,.64,1);
-  max-height:90vh;overflow-y:auto
+  max-height:calc(100% - 14px);overflow-y:auto
 }
 @keyframes popIn{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
 /* Question elements */
@@ -160,6 +162,38 @@ body{
 .ibox strong{color:#FFC72C}
 /* Credit — 创作者署名（title screen / end screen） */
 .credit{margin-top:14px;font-size:10.5px;line-height:1.75;color:#fff;opacity:.55}
+
+/* ══ 自适应版面（放在最后，才盖得过上面的规则）══ */
+/* 大萤幕（投影／全屏）：题目与选项跟着放大，远处也看得清 */
+@media (min-width:1100px){
+  #titleBar h1{font-size:19px}
+  .hc-lbl{font-size:11px}.hc-val{font-size:15px}
+  .modal{max-width:680px;padding:24px 22px}
+  .qstem{font-size:16px}.obtn{font-size:15px}.extract{font-size:14.5px}
+  .logicbox{font-size:13.5px}#fb{font-size:14.5px}
+  .stitle{font-size:25px}.ssub{font-size:15px}.ibox{font-size:14.5px}
+  .mitem-text{font-size:14.5px}.mbtn{font-size:13.5px}
+}
+/* 窄萤幕（手机直式）：音效／音乐／全屏改成排进同一列，不再压到「跳」 */
+@media (max-width:560px){
+  #titleBar h1{font-size:12px;letter-spacing:0}
+  #ctrls{gap:6px}
+  #audioGrp{position:static;transform:none;margin-left:2px}
+  .abtn{width:34px;height:34px;font-size:14px}
+}
+/* 矮萤幕（横放的手机／全屏后的窄条）：先让出垂直空间给画面 */
+@media (max-height:560px){
+  #titleBar,#keyHint{display:none}
+  .cbtn{width:44px;height:44px;font-size:17px}
+  #jumpBtn{width:52px;height:52px;font-size:11px}
+  .abtn{width:32px;height:32px;font-size:13px}
+  #ctrls{padding:5px}
+  .modal{padding:12px 14px}
+  .qnum{margin-bottom:3px}.logicbox,.extract{margin-bottom:6px;line-height:1.5}
+  .qstem{margin-bottom:8px}.opts{gap:5px}.obtn{padding:7px 10px}
+  .sicon{font-size:30px;margin-bottom:4px}.stitle{font-size:18px}
+  .ibox{padding:8px 10px;line-height:1.6}.bigbtn{padding:9px 26px;margin-top:6px}
+}
 </style>
 <script>
 /*! xAPIWrapper v 1.11.0 | Built on 2020-01-29 13:51:08-0500 */
@@ -253,6 +287,7 @@ document.addEventListener('DOMContentLoaded',()=>XAPIUtils.init());
   <div id="audioGrp">
     <button class="abtn" id="sndBtn" title="音效开关"><span id="sndIcon">🔊</span></button>
     <button class="abtn" id="bgmBtn" title="音乐：开"><span id="bgmIcon">🎵</span></button>
+    <button class="abtn" id="fsBtn" title="全屏" style="display:none"><span id="fsIcon">⛶</span></button>
   </div>
 </div>
 <div id="keyHint">键盘：← → 移动 ｜ 空格 / ↑ 跳跃</div>
@@ -514,7 +549,10 @@ try{if(localStorage.getItem('cl_bgm')==='0')BGM.on=false}catch(e){}
 //  GAME STATE
 // ════════════════════════════════════════════════
 const G={lv:0,sc:0,lives:5,ans:0,screen:'start',curB:null,scrAct:null,msel:[]};
-const CW=800,CH=400,GY=356,WW=1550,GR=1380,JV=-615;
+// BASE_H = 游戏世界那一层的高度（地面、跳跃、方块都以它为准，永远不变）
+// CW/CH   = 目前视窗看得到的范围（跟着窗口大小变），VOFF = 世界层往下让出的天空
+const BASE_W=800,BASE_H=400,GY=356,WW=1550,GR=1380,JV=-615;
+let CW=BASE_W,CH=BASE_H,VOFF=0,VSCALE=1;
 const P={x:80,y:0,w:34,h:62,vx:0,vy:0,gnd:false,face:1,wf:0,wt:0,inv:0,dead:false};
 let plats=[],blks=[],parts=[],clouds=[],camX=0;
 
@@ -596,7 +634,7 @@ function upd(dt){
   // 生命耗尽：不再接受操作，也穿过平台，一路摔出画面才跳结算
   if(P.dead){
     P.vy+=GR*dt;P.y+=P.vy*dt;P.gnd=false;
-    if(P.y>CH+120){P.dead=false;gameOver()}
+    if(P.y>BASE_H+120){P.dead=false;gameOver()}
     return;
   }
   const sp=215;
@@ -627,10 +665,10 @@ function upd(dt){
     }
   });
   blks.forEach(b=>{if(b.bnc){b.bO+=72*dt;if(b.bO>=0){b.bO=0;b.bnc=false}}});
-  const tc=P.x-240;camX+=(tc-camX)*.13;
-  camX=Math.max(0,Math.min(camX,WW-CW));
+  const tc=P.x-CW*.3;camX+=(tc-camX)*.13;
+  camX=Math.max(0,Math.min(camX,Math.max(0,WW-CW)));
   P.x=Math.max(0,Math.min(P.x,WW-P.w));
-  if(P.y>CH+60)loseLife();
+  if(P.y>BASE_H+60)loseLife();
 }
 
 // ════════════════════════════════════════════════
@@ -648,9 +686,52 @@ sprite.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAACgCAYAAACc/t08AA
 const cv=document.getElementById('gc');
 const cx=cv.getContext('2d');
 
+// ════════════════════════════════════════════════
+//  RESPONSIVE CANVAS 自适应画布
+//  画布随窗口大小实时缩放；游戏世界的坐标（GY／方块／跳跃高度）完全不变，
+//  改变的只是「看得到多宽、天空留多高」，所以关卡资料一行都不用动。
+// ════════════════════════════════════════════════
+function fitCanvas(){
+  const cssW=Math.max(1,cv.clientWidth),cssH=Math.max(1,cv.clientHeight);
+  let s=cssH/BASE_H;                        // 预设：让世界那一层刚好填满高度
+  if(cssW/s<640) s=cssW/640;                // 窄窗口：镜头拉远，至少看得到 640 单位宽
+  if(cssH/s>BASE_H+160)s=cssH/(BASE_H+160); // 直式／高窗口：镜头拉近，天空最多留 160 单位
+  if(cssW/s>1500)s=cssW/1500;               // 超宽窗口：镜头拉近，别一眼看完整关
+  VSCALE=s;CW=cssW/s;CH=cssH/s;VOFF=CH-BASE_H;
+  const dpr=Math.min(window.devicePixelRatio||1,2);   // 高分屏也清晰
+  cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssH*dpr);
+  cx.setTransform(s*dpr,0,0,s*dpr,0,0);               // 之后一律用世界坐标画图
+}
+addEventListener('resize',fitCanvas);
+addEventListener('orientationchange',()=>setTimeout(fitCanvas,150));
+if(window.ResizeObserver)new ResizeObserver(fitCanvas).observe(cv);
+fitCanvas();
+
+// ── 全屏按钮（浏览器支持才显示；iPhone Safari 不支持，自动隐藏）──
+(function(){
+  const b=document.getElementById('fsBtn'),r=document.documentElement;
+  const req=r.requestFullscreen||r.webkitRequestFullscreen;
+  if(!b||!req)return;
+  b.style.display='flex';
+  b.onclick=()=>{
+    const on=document.fullscreenElement||document.webkitFullscreenElement;
+    if(on)(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    else req.call(r);
+  };
+  const sync=()=>{
+    const on=document.fullscreenElement||document.webkitFullscreenElement;
+    document.getElementById('fsIcon').textContent=on?'⤡':'⛶';
+    b.title=on?'退出全屏':'全屏';
+    setTimeout(fitCanvas,90);
+  };
+  addEventListener('fullscreenchange',sync);
+  addEventListener('webkitfullscreenchange',sync);
+})();
+
 // ── PARALLAX MOUNTAINS（三层山峦，随镜头以不同速度移动）──
 function tri(t){t=t-Math.floor(t);return 1-Math.abs(2*t-1)}
 function drawRidge(off,baseY,amp,col,seed,cap){
+  baseY+=VOFF;                       // 视窗变高时，山跟着地面一起下移，上方留白变天空
   cx.fillStyle=col;cx.beginPath();cx.moveTo(-6,CH);
   for(let x=-6;x<=CW+6;x+=6){
     const w=x+off+seed;
@@ -675,7 +756,7 @@ function rend(){
   sk.addColorStop(0,th.s1);sk.addColorStop(1,th.s2);
   cx.fillStyle=sk;cx.fillRect(0,0,CW,CH);
   drawMountains(th);
-  cx.save();cx.translate(-camX,0);
+  cx.save();cx.translate(-camX,VOFF);
   cx.fillStyle='rgba(255,255,255,.7)';
   clouds.forEach(c=>drawCloud(c.x,c.y,c.w));
   plats.forEach(pl=>{
@@ -913,6 +994,8 @@ function submitMatch(){
 function setNxt(){
   const nb=document.getElementById('nxtBtn');
   nb.style.display='inline-block';
+  // 矮萤幕上弹窗会内部滚动：作答后自动带到讲解与「继续」按钮，免得学生以为没反应
+  setTimeout(()=>{try{nb.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},60);
   if(G.lives<=0){
     nb.textContent='💔 重新挑战本关';
     nb.onclick=()=>{closeQ();startFall()};
