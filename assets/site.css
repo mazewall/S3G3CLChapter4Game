@@ -30,6 +30,7 @@ body{
   padding:0 12px 48px;
 }
 .wrap{width:100%;max-width:900px}
+.wrap.home{max-width:1060px}   /* 落地页的两道门可以宽一点 ｜ the landing page's doors get more room */
 a{color:var(--gold)}
 
 /* ════════ 语言切换 ｜ language switch ════════
@@ -50,56 +51,52 @@ html[data-lang="en"] .zh{display:none !important}
 .seg button:hover{color:#fff}
 .seg button[aria-pressed="true"]{background:var(--gold);color:#3a2600;font-weight:700}
 
-/* ════════ 游戏场景当页头 ｜ the game scene as a page header ════════ */
+/* ════════ 游戏场景当页头 ｜ the game scene as a page header ════════
+   画面由 assets/hero.js 用游戏本身的公式画在 <canvas> 上，
+   满版铺到窗口两边，高度随视窗缩放，任何尺寸都不会变形。
+   assets/hero.js paints it on a <canvas> with the game's own formulas;
+   it runs edge to edge and rescales with the viewport without distorting. */
 .scene{
-  position:relative;width:100%;height:230px;margin:12px 0 0;
-  border:2px solid var(--gold);border-radius:14px;overflow:hidden;
-  background:linear-gradient(#65addE 0%,var(--sky2) 100%);
+  position:relative;
+  width:calc(100% + 24px);margin:10px -12px 0;   /* 抵销 body 两侧的 12px，做到满版 */
+  height:clamp(230px,44vh,440px);
+  border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);
+  overflow:hidden;background:linear-gradient(#65addE 0%,var(--sky2) 100%);
 }
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
-.scene .cloud{
-  position:absolute;left:0;width:var(--w);height:calc(var(--w)*.42);
-  animation:drift linear infinite;
+.scene canvas{display:block;width:100%;height:100%}
+/* 顶部柔和压暗，让标题读得清楚 ｜ soft scrim so the title stays readable */
+.scene::after{
+  content:'';position:absolute;left:0;right:0;top:0;height:46%;pointer-events:none;
+  background:linear-gradient(rgba(6,32,51,.6),rgba(6,32,51,0));
 }
-.scene .cloud i{position:absolute;background:rgba(255,255,255,.7);border-radius:50%}
-.scene .cloud i:nth-child(1){left:calc(var(--w)*.0016);top:calc(var(--w)*.0126);
-  width:calc(var(--w)*.4368);height:calc(var(--w)*.4368)}
-.scene .cloud i:nth-child(2){left:calc(var(--w)*.2396);top:calc(var(--w)*-.1428);
-  width:calc(var(--w)*.5208);height:calc(var(--w)*.5208)}
-.scene .cloud i:nth-child(3){left:calc(var(--w)*.5784);top:calc(var(--w)*.0294);
-  width:calc(var(--w)*.4032);height:calc(var(--w)*.4032)}
-@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(960px)}}
-.scene .boy{
-  position:absolute;bottom:35px;left:8%;width:52px;height:65px;
-  background:url(sprite.png) no-repeat 0 0/500% 100%;   /* 五帧图的第一帧＝站立 ｜ frame 1 of 5 = stand */
-  image-rendering:pixelated;
-}
-.scene .blk{
-  position:absolute;width:34px;height:34px;border-radius:6px;
-  background:#FFC72C;border:1px solid #c8900a;
-  color:#fff8d0;font-family:Arial,sans-serif;font-weight:700;font-size:19px;line-height:1;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 12px rgba(255,199,44,.75);
-  animation:float 2.6s ease-in-out infinite;
-}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .scene .title{
-  position:absolute;left:0;right:0;top:20px;text-align:center;padding:0 14px;
-  font-size:19px;font-weight:900;letter-spacing:1px;color:#fff;line-height:1.5;
+  position:absolute;left:0;right:0;top:clamp(16px,4vh,34px);z-index:2;
+  text-align:center;padding:0 16px;
+  font-size:clamp(15px,2.4vw,26px);font-weight:900;letter-spacing:1px;color:#fff;line-height:1.5;
   text-shadow:0 2px 0 #0a3a5c,0 0 18px rgba(6,32,51,.65);
 }
-.scene .title .en{display:block;font-size:12px;font-weight:700;margin-top:5px;opacity:.9}
-html[data-lang="en"] .scene .title .en{font-size:17px;margin-top:0;opacity:1}
+.scene .title .en{display:block;font-size:clamp(11px,1.2vw,15px);font-weight:700;margin-top:5px;opacity:.9}
+html[data-lang="en"] .scene .title .en{font-size:clamp(14px,2.2vw,24px);margin-top:0;opacity:1}
+/* 手机：页头收短一点，正文才不用一直往下滑 ｜ a shorter header on phones */
 @media(max-width:620px){
-  .scene{height:200px}
-  .scene .title{font-size:15px;top:14px}
-  .scene .boy{width:46px;height:58px;bottom:24px}
+  .scene{height:clamp(190px,30vh,260px)}
+  .scene .title{top:12px;letter-spacing:0}
 }
 
 /* ════════ 页头文字 ｜ intro text ════════ */
 .intro{text-align:center;padding:20px 6px 24px}
 .intro p{font-size:13px;line-height:1.95;color:var(--dim)}
 .intro p.en{color:var(--dimmer)}
+
+@media(min-width:1100px){
+  .intro p{font-size:15px}
+  .door{padding:26px 24px}
+  .door .icon{font-size:38px}
+  .door .ttl{font-size:20px}
+  .door .desc,.door .go,.door li{font-size:13.5px}
+  .secHead h2{font-size:20px}
+  .secHead p{font-size:13.5px}
+}
 
 /* ════════ 面板与门 ｜ panels and doors ════════ */
 .doors{display:grid;gap:14px;grid-template-columns:1fr 1fr}
