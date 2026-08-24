@@ -37,8 +37,19 @@ if os.path.getmtime(game) > os.path.getmtime(src):
     print("⚠️  game.html 比 sls/index.html 新 —— 两版可能已经对不上。")
     print("⚠️  game.html is newer than sls/index.html; the builds may have drifted.\n")
 
-with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-    z.writestr("index.html", html)
+# 时间戳写死。zip 预设会把「压缩当下的时间」存进去，于是内容一个字没改、
+# 重跑一次脚本，档案的位元组也会不一样 —— git 每次都说 unit34sls.zip 改过了。
+# 久了就没人看那行提示，真的改了也一样被忽略。写死之后，git 说变了就是真的变了。
+# Pin the timestamp. By default a zip records the moment it was created, so
+# re-running the script with byte-identical content still produces a different
+# file and git reports unit34sls.zip as modified every single time. That noise
+# trains you to ignore the line, including when it matters. Pinned, a reported
+# change is a real change.
+info = zipfile.ZipInfo("index.html", date_time=(2026, 1, 1, 0, 0, 0))
+info.compress_type = zipfile.ZIP_DEFLATED
+info.external_attr = 0o644 << 16
+with zipfile.ZipFile(dst, "w") as z:
+    z.writestr(info, html, compresslevel=9)
 
 print(f"sls/index.html  {len(html.encode('utf-8'))/1024:7.1f} KB")
 print(f"= unit34sls.zip {os.path.getsize(dst)/1024:7.1f} KB  ← 上传这个 ｜ upload this one")
