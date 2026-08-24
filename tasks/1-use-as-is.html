@@ -20,8 +20,8 @@
 </div>
 
 <div class="secHead" style="padding-top:22px">
-  <span class="badge zh">路径 1 · 约 10 分钟 · 不必碰程序码</span>
-  <span class="badge en">PATH 1 · ~10 min · no code at all</span>
+  <span class="badge zh">路径 1 · 不必碰程序码</span>
+  <span class="badge en">PATH 1 · no code at all</span>
   <h2 class="zh">🚀 原样拿去用</h2>
   <h2 class="en">🚀 Use it as it is</h2>
   <p class="zh">游戏内容一个字都不改，只是把它变成<strong>你自己的网址</strong>，发给你的学生。做完这条路径，你会有一个可以随时分享的链接，以及（如果需要）一个会自动记分到 SLS 教师后台的版本。</p>
@@ -44,8 +44,8 @@
 <!-- ══════ 步骤 1：账号 ｜ step 1: account ══════ -->
 <div class="card">
   <span class="num">1</span>
-  <h2 class="zh">开一个 GitHub 账号（第一次才需要，约 3 分钟）</h2>
-  <h2 class="en">Create a GitHub account (first time only, ~3 min)</h2>
+  <h2 class="zh">开一个 GitHub 账号（第一次才需要）</h2>
+  <h2 class="en">Create a GitHub account (first time only)</h2>
   <p class="zh">GitHub 是一个免费放网页的地方。已经有账号的话，跳到步骤 2。</p>
   <p class="en">GitHub is a free place to host web pages. Already have an account? Skip to step 2.</p>
   <ol>
@@ -118,27 +118,36 @@
 </div>
 
 <!-- ══════ 步骤 5：SLS ｜ step 5: SLS ══════ -->
-<div class="card">
+<div class="card" id="sls">
   <span class="num">5</span>
   <h2 class="zh">（可选）要让分数自动进 SLS 教师后台</h2>
   <h2 class="en">(Optional) Get the scores into your SLS gradebook</h2>
   <p class="zh">上面那个版本，学生只在自己画面上看到分数。如果你想在 <strong>SLS 教师后台的 Gradebook</strong> 里直接看到全班成绩、不必收作业也不必改分，就改用 SLS 版。</p>
   <p class="en">With the version above, students only see their own score on screen. If you want the whole class's marks to appear in the <strong>SLS teacher gradebook</strong> — nothing to collect, nothing to mark — use the SLS build instead.</p>
+  <p class="zh"><strong>压缩档已经压好了，不必自己压。</strong>下载下来直接上传，SLS 要的那种结构（最外层就一个 <code>index.html</code>，没有多包资料夹）它本来就是。</p>
+  <p class="en"><strong>The archive is already packaged — you don't have to zip anything.</strong> Download it and upload it as it is; it already has the structure SLS wants (a single <code>index.html</code> at the top level, no folder around it).</p>
   <div class="dl">
-    <a class="btn" href="../sls/index.html" download="index.html">⬇️ <span class="zh">下载 SLS 版 index.html</span><span class="en">Download the SLS build (index.html)</span></a>
+    <a class="btn" href="../unit34sls.zip" download>⬇️ <span class="zh">下载 unit34sls.zip</span><span class="en">Download unit34sls.zip</span> <span class="sub"><span class="zh">直接上传 SLS</span><span class="en">upload straight to SLS</span></span></a>
+    <a class="btn ghost" href="../docs/sls-deployment.md">📄 <span class="zh">完整部署说明</span><span class="en">Full deployment guide</span></a>
+  </div>
+  <div class="note warn">
+    <p class="zh"><strong>上传前先读这一段 —— 元件类型选错，整个班的分数就没了。</strong></p>
+    <p class="en"><strong>Read this before you upload — pick the wrong component type and the whole class's marks are gone.</strong></p>
+    <p class="zh">① <strong>一定要选 Question → Free Response → Interactive Response。</strong>选成 <strong>Text/Media</strong>，游戏照样打得开，学生照样从头做到尾，但<strong>分数一个都不会记录</strong> —— 画面上没有任何异样，你要等到去看成绩时才会发现后台是空的。这是作者自己踩过的坑。</p>
+    <p class="en">① <strong>It must be Question → Free Response → Interactive Response.</strong> With <strong>Text/Media</strong> the game still opens and students still play it through, but <strong>not a single mark is recorded</strong>. Nothing on screen looks wrong; you find out when you go looking for the marks and the gradebook is empty. The author made exactly this mistake.</p>
+    <p class="zh">② <strong>Maximum Marks 要设成 20</strong>，留在预设的 0，分数送出了也显示不出来。</p>
+    <p class="en">② <strong>Set Maximum Marks to 20.</strong> Left at the default 0, the score is sent but never shown.</p>
   </div>
   <ol>
-    <li class="zh">把下载到的档案<strong>压缩成 .zip</strong>（档名必须是 <code>index.html</code>，而且要在压缩档的最外层，不要多包一层资料夹）。</li>
-    <li class="en"><strong>Zip the downloaded file</strong>. It must be named <code>index.html</code> and sit at the top level of the archive — don't wrap it in a folder.</li>
-    <li class="zh">在 SLS 课业里选 <strong>Question → Free Response → Interactive Response</strong>（选 Text/Media 只会记「完成」，不记分）。</li>
-    <li class="en">In SLS choose <strong>Question → Free Response → Interactive Response</strong>. Text/Media only records "completed" and no mark.</li>
-    <li class="zh">上传 zip，<strong>Maximum Marks 设 20</strong>。</li>
-    <li class="en">Upload the zip and set <strong>Maximum Marks to 20</strong>.</li>
+    <li class="zh">在 SLS 课业里选 <strong>Question → Free Response → Interactive Response</strong>。</li>
+    <li class="en">In SLS choose <strong>Question → Free Response → Interactive Response</strong>.</li>
+    <li class="zh">上传 <code>unit34sls.zip</code>，<strong>Maximum Marks 设 20</strong>。</li>
+    <li class="en">Upload <code>unit34sls.zip</code> and set <strong>Maximum Marks to 20</strong>.</li>
     <li class="zh">自己用学生视角做一次，再回教师后台确认分数有出现。</li>
     <li class="en">Do one run as a student, then check the gradebook to confirm the score arrived.</li>
   </ol>
-  <p class="zh">完整步骤与疑难排解：<a href="../docs/sls-deployment.md">docs/sls-deployment.md</a>；背后原理：<a href="../docs/xapi-scoring-wrapper.md">docs/xapi-scoring-wrapper.md</a>。</p>
-  <p class="en">Full walkthrough and troubleshooting: <a href="../docs/sls-deployment.md">docs/sls-deployment.md</a>; how it works underneath: <a href="../docs/xapi-scoring-wrapper.md">docs/xapi-scoring-wrapper.md</a>.</p>
+  <p class="zh">完整步骤与疑难排解：<a href="../docs/sls-deployment.md">docs/sls-deployment.md</a>；背后原理：<a href="../docs/xapi-scoring-wrapper.md">docs/xapi-scoring-wrapper.md</a>；官方说明：<a href="https://www.learning.moe.edu.sg/teacher-user-guide/author/html5-content-development/" target="_blank" rel="noopener">SLS Teacher User Guide — HTML5 Content Development</a>。</p>
+  <p class="en">Full walkthrough and troubleshooting: <a href="../docs/sls-deployment.md">docs/sls-deployment.md</a>; how it works underneath: <a href="../docs/xapi-scoring-wrapper.md">docs/xapi-scoring-wrapper.md</a>; official reference: <a href="https://www.learning.moe.edu.sg/teacher-user-guide/author/html5-content-development/" target="_blank" rel="noopener">SLS Teacher User Guide — HTML5 Content Development</a>.</p>
 </div>
 
 <div class="note warn">

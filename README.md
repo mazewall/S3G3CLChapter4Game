@@ -32,11 +32,11 @@ To send students straight into the game, add `game.html` to the end of the addre
 
 ### 三条路径 ｜ The three paths
 
-| 路径 ｜ Path | 时间 ｜ Time | 做什么 ｜ What you do |
-|---|---|---|
-| 🚀 [原样拿去用 ｜ Use it as it is](tasks/1-use-as-is.html) | 约 10 分钟 ｜ ~10 min | 开 GitHub 账号、复制 repo、开启 Pages，拿到自己的网址（含 SLS 记分版）｜ Create an account, fork, switch on Pages, get your own URL (SLS scoring version included) |
-| 🎨 [换角色美术 ｜ Change the artwork](tasks/2-change-art.html) | 约 30 分钟 ｜ ~30 min | 用 AI 画五个动作的新角色，交给 AI 合成贴图并换进游戏 ｜ Generate a five-pose character with AI, then let the AI stitch and swap the sheet |
-| ✍️ [换成自己的课文 ｜ Put your own text in it](tasks/3-change-questions.html) | 约 1 小时 ｜ ~1 hr | 在 Excel 题库里改题目，交给 AI 生成新版本 ｜ Rewrite the questions in the Excel workbook and let the AI rebuild the game |
+| 路径 ｜ Path | 做什么 ｜ What you do |
+|---|---|
+| 🚀 [原样拿去用 ｜ Use it as it is](tasks/1-use-as-is.html) | 开 GitHub 账号、复制 repo、开启 Pages，拿到自己的网址；要记分的话，下载压好的 `unit34sls.zip` 上传 SLS ｜ Create an account, fork, switch on Pages, get your own URL; for marks, download the ready-made `unit34sls.zip` and upload it to SLS |
+| 🎨 [换角色美术 ｜ Change the artwork](tasks/2-change-art.html) | 用 AI 画五个动作的新角色，交给 AI 合成贴图并换进游戏 ｜ Generate a five-pose character with AI, then let the AI stitch and swap the sheet |
+| ✍️ [换成自己的课文 ｜ Put your own text in it](tasks/3-change-questions.html) | 在 Excel 题库里改题目，交给 AI 生成新版本 ｜ Rewrite the questions in the Excel workbook and let the AI rebuild the game |
 
 三条路径都**不需要看懂任何一行程序码**，页面上可以直接下载所需档案、一键复制给 AI 的提示语。
 
@@ -52,7 +52,8 @@ None of the three paths requires **reading a single line of code**. Each page ha
 | **学生怎么进入**<br>**How students open it** | 点一个网址，免登录<br>One link, no login | SLS 课业里点开<br>From an SLS assignment |
 | **分数进不进教师后台**<br>**Scores in the teacher's gradebook** | ❌ 不会 —— 学生只在画面上看到自己的分数<br>❌ No — students only see their own score on screen | ✅ 会 —— 每位学生的分数自动送进 SLS 教师后台 Gradebook，老师不必手动改分<br>✅ Yes — every score lands in the SLS gradebook automatically, nothing to mark |
 | **内含 xAPI wrapper**<br>**Contains the xAPI wrapper** | 否，已完全移除<br>No, fully removed | 是，内嵌 xAPIWrapper v1.11.0<br>Yes, xAPIWrapper v1.11.0 embedded inline |
-| **怎么部署**<br>**How to deploy** | Settings → Pages | 压缩成 .zip 上传 ｜ Zip it and upload |
+| **怎么部署**<br>**How to deploy** | Settings → Pages | 下载 `unit34sls.zip` 直接上传（已压好）｜ Upload `unit34sls.zip` as downloaded (already packaged) |
+| **上传成哪种元件**<br>**Which component type** | 不适用 ｜ N/A | ⚠️ **Question → Free Response → Interactive Response**。选成 Text/Media，游戏照玩，但**分数一分都记不到**，而且当下看不出来<br>⚠️ **Question → Free Response → Interactive Response.** Choose Text/Media and the game still plays but **not a single mark is recorded**, with nothing on screen to show it |
 
 **两版的游戏内容、题目、计分、生命值、结束评语完全相同** —— 差别只在于分数会不会送回 SLS。
 
@@ -172,17 +173,20 @@ All questions live in the **`QS` array** inside `game.html` (around line 231, un
 ├── index.html                     ← 落地页：两道门 ｜ Landing page: the two doors
 ├── game.html                      ← 游戏（网站版，无 xAPI）｜ The game (web build, no xAPI)
 ├── sls/index.html                 ← 游戏（SLS 版，自动记分）｜ The game (SLS build, auto-scoring)
+├── unit34sls.zip                  ← 上传 SLS 就是这个（已压好）｜ The file you upload to SLS (already packaged)
 ├── tasks/                         ← 老师的三条路径（可直接下载档案、复制提示语）
 │   │                                The three teacher paths (downloads and copyable prompts)
 │   ├── 1-use-as-is.html
 │   ├── 2-change-art.html
 │   └── 3-change-questions.html
 ├── assets/                        ← 页面样式、语言切换、角色贴图 ｜ Page styling, language switch, sprite sheet
+├── tools/
+│   └── pack-sls.py                 ← 改过 SLS 版之后重打 zip ｜ Repackages the zip after editing the SLS build
 ├── docs/
 │   ├── question-bank-template.xlsx ← 已填好 20 题的题库模板 ｜ The prefilled question workbook
 │   ├── 创作思路.md                  ← 教学设计的思路 ｜ The pedagogical thinking
 │   ├── xapi-scoring-wrapper.md     ← 自动记分的原理 ｜ How the auto-scoring works
-│   ├── sls-deployment.md           ← 压缩、上传、确认分数 ｜ Zip, upload, verify scores
+│   ├── sls-deployment.md           ← 下载、上传、确认分数 ｜ Download, upload, verify scores
 │   ├── sprite-pipeline.md          ← 角色贴图怎么做 ｜ How the sprite was made
 │   └── rebuild-guide.md            ← 自己重做一版的技术规格 ｜ Spec for rebuilding from scratch
 └── LICENSE                        ← MIT
