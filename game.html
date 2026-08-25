@@ -26,7 +26,13 @@ html,body{height:100%}
 body{
   background:#062033;
   display:flex;flex-direction:column;align-items:center;
-  height:100vh;height:100dvh;overflow:hidden;padding:0;
+  /* 整个版面按窗口大小等比放大，倍率由 fitZoom() 算 ｜ scaled proportionally to the window; fitZoom() sets --z
+     视窗单位（vh/dvh）不受 zoom 影响，所以要自己除掉倍率 ——
+     百分比高度会自动换算，视窗单位不会，这一点踩过。
+     Viewport units are not rescaled by zoom, so divide them by hand: percentage
+     heights are resolved in the zoomed space, viewport units are not. */
+  zoom:var(--z,1);
+  height:calc(100vh / var(--z,1));height:calc(100dvh / var(--z,1));overflow:hidden;padding:0;
   font-family:'Microsoft YaHei','PingFang SC','Heiti SC','SimHei',sans-serif;
   color:#fff
 }
@@ -165,35 +171,44 @@ body{
 
 /* ══ 自适应版面（放在最后，才盖得过上面的规则）══ */
 /* 大萤幕（投影／全屏）：题目与选项跟着放大，远处也看得清 */
-@media (min-width:1100px){
-  #titleBar h1{font-size:19px}
-  .hc-lbl{font-size:11px}.hc-val{font-size:15px}
-  .modal{max-width:680px;padding:24px 22px}
-  .qstem{font-size:16px}.obtn{font-size:15px}.extract{font-size:14.5px}
-  .logicbox{font-size:13.5px}#fb{font-size:14.5px}
-  .stitle{font-size:25px}.ssub{font-size:15px}.ibox{font-size:14.5px}
-  .mitem-text{font-size:14.5px}.mbtn{font-size:13.5px}
-}
+/* 原为 @media (min-width:1100px)，改看逻辑尺寸 ｜ was @media (min-width:1100px), now keyed to the logical size */
+  :root.lw-lg #titleBar h1{font-size:19px}
+  :root.lw-lg .hc-lbl{font-size:11px}
+  :root.lw-lg .hc-val{font-size:15px}
+  :root.lw-lg .modal{max-width:680px;padding:24px 22px}
+  :root.lw-lg .qstem{font-size:16px}
+  :root.lw-lg .obtn{font-size:15px}
+  :root.lw-lg .extract{font-size:14.5px}
+  :root.lw-lg .logicbox{font-size:13.5px}
+  :root.lw-lg #fb{font-size:14.5px}
+  :root.lw-lg .stitle{font-size:25px}
+  :root.lw-lg .ssub{font-size:15px}
+  :root.lw-lg .ibox{font-size:14.5px}
+  :root.lw-lg .mitem-text{font-size:14.5px}
+  :root.lw-lg .mbtn{font-size:13.5px}
 /* 窄萤幕（手机直式）：音效／音乐／全屏改成排进同一列，不再压到「跳」 */
-@media (max-width:560px){
-  #titleBar h1{font-size:12px;letter-spacing:0}
-  #ctrls{gap:6px}
-  #audioGrp{position:static;transform:none;margin-left:2px}
-  .abtn{width:34px;height:34px;font-size:14px}
-}
+/* 原为 @media (max-width:560px)，改看逻辑尺寸 ｜ was @media (max-width:560px), now keyed to the logical size */
+  :root.lw-sm #titleBar h1{font-size:12px;letter-spacing:0}
+  :root.lw-sm #ctrls{gap:6px}
+  :root.lw-sm #audioGrp{position:static;transform:none;margin-left:2px}
+  :root.lw-sm .abtn{width:34px;height:34px;font-size:14px}
 /* 矮萤幕（横放的手机／全屏后的窄条）：先让出垂直空间给画面 */
-@media (max-height:560px){
-  #titleBar,#keyHint{display:none}
-  .cbtn{width:44px;height:44px;font-size:17px}
-  #jumpBtn{width:52px;height:52px;font-size:11px}
-  .abtn{width:32px;height:32px;font-size:13px}
-  #ctrls{padding:5px}
-  .modal{padding:12px 14px}
-  .qnum{margin-bottom:3px}.logicbox,.extract{margin-bottom:6px;line-height:1.5}
-  .qstem{margin-bottom:8px}.opts{gap:5px}.obtn{padding:7px 10px}
-  .sicon{font-size:30px;margin-bottom:4px}.stitle{font-size:18px}
-  .ibox{padding:8px 10px;line-height:1.6}.bigbtn{padding:9px 26px;margin-top:6px}
-}
+/* 原为 @media (max-height:560px)，改看逻辑尺寸 ｜ was @media (max-height:560px), now keyed to the logical size */
+  :root.lh-sm #titleBar, :root.lh-sm #keyHint{display:none}
+  :root.lh-sm .cbtn{width:44px;height:44px;font-size:17px}
+  :root.lh-sm #jumpBtn{width:52px;height:52px;font-size:11px}
+  :root.lh-sm .abtn{width:32px;height:32px;font-size:13px}
+  :root.lh-sm #ctrls{padding:5px}
+  :root.lh-sm .modal{padding:12px 14px}
+  :root.lh-sm .qnum{margin-bottom:3px}
+  :root.lh-sm .logicbox, :root.lh-sm .extract{margin-bottom:6px;line-height:1.5}
+  :root.lh-sm .qstem{margin-bottom:8px}
+  :root.lh-sm .opts{gap:5px}
+  :root.lh-sm .obtn{padding:7px 10px}
+  :root.lh-sm .sicon{font-size:30px;margin-bottom:4px}
+  :root.lh-sm .stitle{font-size:18px}
+  :root.lh-sm .ibox{padding:8px 10px;line-height:1.6}
+  :root.lh-sm .bigbtn{padding:9px 26px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -657,6 +672,56 @@ const cx=cv.getContext('2d');
 //  画布随窗口大小实时缩放；游戏世界的坐标（GY／方块／跳跃高度）完全不变，
 //  改变的只是「看得到多宽、天空留多高」，所以关卡资料一行都不用动。
 // ════════════════════════════════════════════════
+/* ══════════════════════════════════════════════════════════════
+   等比放大 ｜ PROPORTIONAL SCALING
+   画布里的世界本来就会自己缩放，但画布外的那一圈 HTML —— 标题、计分、
+   生命、题目弹窗、触控按钮 —— 字级是写死的 px。
+   窗口一大，世界跟着变大，字却停在原地：题目小到读不清，
+   弹窗缩成大画面正中央的一小块。
+
+   所以不改版面，只加一个倍率：body 上一个 zoom，整圈 HTML 一起放大。
+   世界的取景不受影响 —— fitCanvas() 是按画布自己的尺寸算的，
+   画布跟着一起缩，看到的世界一样宽。
+
+   The world inside the canvas already rescales itself, but the HTML around it —
+   title, score, lives, the question popup, the touch buttons — has hard-coded px
+   type. Make the window big and the world grows while the text stays put: the
+   questions become unreadable and the popup shrinks to a patch in the middle of
+   a large screen.
+
+   So the layout is not redesigned, only scaled: one zoom on body grows the whole
+   HTML layer. The world's framing is unaffected, because fitCanvas() works from
+   the canvas's own measured size and the canvas scales with everything else.
+   ══════════════════════════════════════════════════════════════ */
+const DESIGN_H = 450;   // SLS 的框高，也是这一圈 HTML 的设计基准 ｜ the SLS frame height this chrome was sized against
+const DESIGN_W = 700;   // 版面要好看，宽度至少这么多 ｜ the layout needs about this much width to breathe
+const MAX_Z    = 2.6;   // 再放大只是浪费画面 ｜ beyond this it is just wasted screen
+let ZOOM = 1;
+
+function fitZoom(){
+  /* 把 700×450 当成一个盒子塞进窗口：两个方向都要放得下，取较小的倍率。
+     窗口比 700 还窄时留在 1，交给原本的手机版规则。
+     Fit a 700x450 box into the window — both axes must accommodate it, so take
+     the smaller factor. Below 700px of real width it stays at 1 and the existing
+     mobile rules take over. */
+  ZOOM = Math.max(1, Math.min(innerWidth / DESIGN_W, innerHeight / DESIGN_H, MAX_Z));
+  const r = document.documentElement;
+  r.style.setProperty('--z', ZOOM.toFixed(4));
+
+  /* 断点改看缩放后的逻辑尺寸。@media 读的是真实视窗，不知道有 zoom ——
+     真实 987px 高会让它以为空间宽裕而显示标题栏，可逻辑高度只有 450，
+     标题栏一占位，开始按钮就被挤出弹窗外面。踩过，所以改成挂 class。
+     Breakpoints follow the post-zoom logical size. @media reads the real viewport
+     and knows nothing about zoom: a real 987px reads as roomy and shows the title
+     bar, but the logical height is 450, and that title bar is what pushed the
+     start button outside the modal. Hence classes rather than media queries. */
+  const lw = innerWidth / ZOOM, lh = innerHeight / ZOOM;
+  r.classList.toggle('lw-lg', lw >= 1100);
+  r.classList.toggle('lw-sm', lw <= 560);
+  r.classList.toggle('lh-sm', lh <= 560);
+}
+fitZoom();
+
 function fitCanvas(){
   const cssW=Math.max(1,cv.clientWidth),cssH=Math.max(1,cv.clientHeight);
   let s=cssH/BASE_H;                        // 预设：让世界那一层刚好填满高度
@@ -664,12 +729,14 @@ function fitCanvas(){
   if(cssH/s>BASE_H+160)s=cssH/(BASE_H+160); // 直式／高窗口：镜头拉近，天空最多留 160 单位
   if(cssW/s>1500)s=cssW/1500;               // 超宽窗口：镜头拉近，别一眼看完整关
   VSCALE=s;CW=cssW/s;CH=cssH/s;VOFF=CH-BASE_H;
-  const dpr=Math.min(window.devicePixelRatio||1,2);   // 高分屏也清晰
+  // 乘上倍率，把 zoom 拉开的像素补回来，否则放大后画面会糊
+  // Multiply by the zoom to restore the pixels it stretches, or the scaled view blurs
+  const dpr=Math.min(window.devicePixelRatio||1,2)*ZOOM;   // 高分屏也清晰
   cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssH*dpr);
   cx.setTransform(s*dpr,0,0,s*dpr,0,0);               // 之后一律用世界坐标画图
 }
-addEventListener('resize',fitCanvas);
-addEventListener('orientationchange',()=>setTimeout(fitCanvas,150));
+addEventListener('resize',()=>{fitZoom();fitCanvas();});
+addEventListener('orientationchange',()=>setTimeout(()=>{fitZoom();fitCanvas();},150));
 if(window.ResizeObserver)new ResizeObserver(fitCanvas).observe(cv);
 fitCanvas();
 
